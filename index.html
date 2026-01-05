@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Felix - Bewerbung Fachinformatiker</title>
+    <style>
+        :root {
+          --glass-bg: rgba(255, 255, 255, 0.08);
+          --glass-border: rgba(255, 255, 255, 0.18);
+          --glass-shadow: 0 8px 32px 0 rgba(255, 255, 255, 0.2);
+          --text-white: rgba(255, 255, 255, 0.95);
+        }
+
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+          overflow-x: hidden;
+          background: #36484A;
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .forest-background {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-image: url('Hintergrundbild.png');
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+          z-index: -2;
+          will-change: transform;
+          transition: transform 0.1s ease-out;
+        }
+
+        .forest-background::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background:
+            radial-gradient(circle at 30% 40%, rgba(255,255,255,0.05) 0%, transparent 50%),
+            linear-gradient(135deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.35) 100%);
+          z-index: -1;
+        }
+
+        .liquid-nav {
+          position: fixed;
+          top: 20px;
+          left: 50%;
+          transform: translateX(-50%);
+          z-index: 1000;
+          background: var(--glass-bg);
+          backdrop-filter: blur(25px);
+          -webkit-backdrop-filter: blur(25px);
+          border-radius: 50px;
+          border: 1px solid var(--glass-border);
+          box-shadow: var(--glass-shadow);
+          padding: 16px 32px;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .liquid-nav:hover {
+          background: rgba(255, 255, 255, 0.12);
+          border-color: rgba(255, 255, 255, 0.25);
+          box-shadow: 0 12px 40px 0 rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-menu {
+          display: flex;
+          gap: 30px;
+          list-style: none;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .nav-menu li a {
+          white-space: nowrap;
+        }
+
+        .nav-menu a {
+          color: var(--text-white);
+          text-decoration: none;
+          font-weight: 600;
+          font-size: 15px;
+          padding: 10px 18px;
+          border-radius: 25px;
+          transition: all 0.3s ease;
+          position: relative;
+          opacity: 0.8;
+        }
+
+        .nav-menu a:hover {
+          background: rgba(255, 255, 255, 0.15);
+          opacity: 1;
+          transform: translateY(-2px);
+        }
+
+        .nav-menu a.active {
+          background: rgba(255, 255, 255, 0.2);
+          opacity: 1;
+        }
+
+        .nav-logo {
+          color: var(--text-white);
+          font-weight: 700;
+          font-size: 16px;
+          letter-spacing: 1px;
+          margin-right: 20px;
+        }
+
+        .scroll-container {
+          position: relative;
+          z-index: 1;
+          padding: 80px 40px 120px;
+          flex: 1;
+          width: 100%;
+        }
+
+        .text-section {
+          margin-bottom: -90px;
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 0 40px;
+          position: relative;
+          width: 100%;
+        }
+
+        .main-text {
+          font-size: clamp(2.5rem, 6vw, 5rem);
+          font-weight: 700;
+          color: var(--text-white);
+          text-align: center;
+          line-height: 1.2;
+          max-width: 900px;
+          text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+          margin-bottom: 40px;
+        }
+
+        .info-box-container {
+          display: flex;
+          gap: 20px;
+          flex-wrap: wrap;
+          justify-content: center;
+          align-items: stretch;
+          max-width: 1200px;
+          width: 100%;
+          margin: 0 auto;
+        }
+
+        .info-box {
+          background: var(--glass-bg);
+          backdrop-filter: blur(30px);
+          -webkit-backdrop-filter: blur(30px);
+          border-radius: 30px;
+          border: 1px solid var(--glass-border);
+          box-shadow: var(--glass-shadow);
+          padding: 24px;
+          flex: 1 1 320px;
+          min-width: 200px;
+          max-width: 600px;
+          width: 100%;
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          font-size: 18px;
+          line-height: 1.6;
+          color: var(--text-white);
+          transition: all 0.3s ease;
+          cursor: default;
+        }
+
+        .info-box:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 10px 30px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .skills-box-container {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 20px;
+          max-width: 900px;
+          width: 100%;
+          margin: 0 auto;
+        }
+
+        .skills-box-container .info-box {
+          width: 280px;
+          height: 100px;
+          background: rgba(255, 255, 255, 0.1);
+          backdrop-filter: blur(15px);
+          -webkit-backdrop-filter: blur(15px);
+          border-radius: 24px;
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+          padding: 20px 24px;
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          font-size: 18px;
+          color: #fff;
+          font-weight: 600;
+          transition: all 0.3s ease;
+          flex: none;
+          cursor: default;
+        }
+
+        .skills-box-container .info-box:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 8px 24px rgba(255, 255, 255, 0.4);
+          background: rgba(255, 255, 255, 0.15);
+        }
+
+        .language-box-container {
+          display: flex;
+          flex-direction: column;
+          gap: 24px;
+          max-width: 500px;
+          width: 100%;
+          margin: 0 auto;
+        }
+
+        .language-item {
+          background: rgba(255, 255, 255, 0.08);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border-radius: 20px;
+          border: 1px solid rgba(255, 255, 255, 0.15);
+          padding: 20px 24px;
+          display: flex;
+          flex-direction: column;
+          transition: all 0.3s ease;
+          cursor: default;
+        }
+
+        .language-item:hover {
+          background: rgba(255, 255, 255, 0.12);
+          transform: translateY(-4px);
+          box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .language-header {
+          display: flex;
+          align-items: center;
+          margin-bottom: 12px;
+        }
+
+        .language-name {
+          font-size: 18px;
+          font-weight: 600;
+          color: var(--text-white);
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+
+        .language-level {
+          font-size: 14px;
+          color: rgba(255, 255, 255, 0.7);
+          margin-left: 4px;
+          font-weight: 400;
+        }
+
+        .language-flag {
+          width: 36px;
+          height: 24px;
+          vertical-align: middle;
+          border-radius: 2px;
+          margin-right: 6px;
+          object-fit: cover;
+          display: inline-block;
+        }
+
+        .progress-bar-container {
+          width: 100%;
+          height: 10px;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 10px;
+          overflow: hidden;
+          position: relative;
+        }
+
+        .progress-bar {
+          height: 100%;
+          border-radius: 10px;
+          transition: width 1.5s ease;
+          position: relative;
+        }
+
+        .progress-bar.german {
+          background: linear-gradient(90deg, #FF0000, #FF4444);
+          width: 100%;
+        }
+
+        .progress-bar.english {
+          background: linear-gradient(90deg, #0055A4, #3377BB);
+          width: 60%;
+        }
+
+        .progress-bar.french {
+          background: linear-gradient(90deg, #00AEEF, #33BBFF);
+          width: 25%;
+        }
+
+        .info-icon {
+          flex-shrink: 0;
+          font-size: 32px;
+          width: 40px;
+          height: 40px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .scroll-hint {
+          position: absolute;
+          bottom: 100px;
+          left: 50%;
+          transform: translateX(-50%);
+          color: var(--text-white);
+          font-size: 16px;
+          opacity: 0.7;
+          background: var(--glass-bg);
+          backdrop-filter: blur(20px);
+          padding: 12px 20px;
+          border-radius: 25px;
+          border: 1px solid var(--glass-border);
+          animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+          0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+          40% { transform: translateX(-50%) translateY(-10px); }
+          60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        @media (max-width: 1024px) {
+          .info-box {
+            flex: 1 1 100%;
+            max-width: 100%;
+          }
+        }
+
+        @media (max-width: 768px) {
+          .liquid-nav {
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            transform: none;
+            border-radius: 20px;
+            padding: 12px 20px;
+            width: auto;
+          }
+
+          .nav-menu {
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+          }
+
+          .nav-menu a {
+            font-size: 13px;
+            padding: 8px 14px;
+          }
+
+          .nav-logo {
+            font-size: 14px;
+            margin-right: 10px;
+          }
+
+          .text-section {
+            padding: 0 20px;
+          }
+
+          .main-text {
+            font-size: clamp(1.8rem, 8vw, 3rem);
+          }
+
+          .scroll-container {
+            padding: 100px 20px 80px;
+          }
+
+          .forest-background {
+            background-size: cover;
+          }
+
+          .info-box-container {
+            gap: 16px;
+          }
+
+          .info-box {
+            flex: 1 1 100%;
+            max-width: 100%;
+            min-width: unset;
+          }
+
+          .skills-box-container {
+            gap: 16px;
+          }
+
+          .skills-box-container .info-box {
+            width: 100%;
+            max-width: 100%;
+            min-width: unset;
+            height: auto;
+            min-height: 80px;
+          }
+
+          .language-box-container {
+            max-width: 100%;
+          }
+        }
+
+        footer.footer {
+          width: 100%;
+          background: rgba(255, 255, 255, 0.1);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border-top: 1px solid rgba(255, 255, 255, 0.2);
+          box-shadow: 0 -4px 30px rgba(255, 255, 255, 0.1);
+          padding: 20px 40px;
+          text-align: center;
+          color: var(--text-white);
+          font-size: 14px;
+          user-select: none;
+          flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="forest-background"></div>
+<nav class="liquid-nav">
+    <ul class="nav-menu">
+        <li><a href="#Bewerbungsprofil" class="nav-link">Bewerbungsprofil</a></li>
+        <li><a href="#Motivation" class="nav-link">Motivation</a></li>
+        <li><a href="#Skills" class="nav-link">Soft Skills</a></li>
+        <li><a href="#Sprache" class="nav-link">Sprache</a></li>
+        <li><a href="#Projekte" class="nav-link">Projekte</a></li>
+        <li><a href="#Warum_ich" class="nav-link">Warum ich?</a></li>
+    </ul>
+</nav>
+<div class="scroll-container">
+
+    <section class="text-section section-1 motivation" id="Bewerbungsprofil">
+        <div class="main-text">Bewerbungsprofil von Felix  - Ausbildung zum Fachinformatiker</div>
+        <div class="info-box-container">
+            <div class="info-box">
+                <div class="info-text">Diese Website ergänzt meine offiziellen Bewerbungsunterlagen und zeigt meine Leidenschaft für moderne Technologien. Ich bin 15 Jahre alt und hochmotiviert, die Ausbildung zum Fachinformatiker ab 2026 zu starten.</div>
+            </div>
+        </div>
+        <div class="scroll-hint">Scrollen Sie weiter ↓</div>
+    </section>
+
+    <section class="text-section section-2 motivation" id="Motivation">
+        <div class="main-text">Meine Motivation</div>
+        <div class="info-box-container">
+            <div class="info-box">
+                <div class="info-icon">🧠</div>
+                <div class="info-text">Technik und Software faszinieren mich, weil sie die Brücke zwischen Problemen und Lösungen bilden, sowie Innovation schafft. In Schule und Freizeit habe ich bereits gezeigt, dass ich Freude am Programmieren, am praktischen Arbeiten mit Hardware und am kreativen Finden von Lösungen habe. Eine Ausbildung zum Fachinformatiker ist für mich der nächste logische Schritt.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="text-section section-2 skills" id="Skills">
+        <div class="main-text">Meine Soft Skills</div>
+        <div class="info-box-container skills-box-container">
+            <div class="info-box">
+                <div class="info-icon">💬</div>
+                <div class="info-text">Teamfähigkeit</div>
+            </div>
+            <div class="info-box">
+                <div class="info-icon">👀</div>
+                <div class="info-text">Neugier</div>
+            </div>
+            <div class="info-box">
+                <div class="info-icon">🧩</div>
+                <div class="info-text">Logisches Denken</div>
+            </div>
+            <div class="info-box">
+                <div class="info-icon">💡</div>
+                <div class="info-text">Kreativität</div>
+            </div>
+            <div class="info-box">
+                <div class="info-icon">🛠️</div>
+                <div class="info-text">Einsatzbereitschaft</div>
+            </div>
+            <div class="info-box">
+                <div class="info-icon">🤝</div>
+                <div class="info-text">Verantwortung</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="text-section section-5 sprache" id="Sprache">
+        <div class="main-text">Sprachen</div>
+        <div class="language-box-container">
+            <div class="language-item">
+                <div class="language-header">
+                    <span class="language-name">
+                      <img src="DE.png" alt="Deutsch" class="language-flag" /> Deutsch
+                      <span class="language-level">(Muttersprache)</span>
+                    </span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar german"></div>
+                </div>
+            </div>
+            <div class="language-item">
+                <div class="language-header">
+                    <span class="language-name">
+                      <img src="GB.png" alt="Englisch" class="language-flag" /> Englisch
+                      <span class="language-level">(Schulniveau, 6 Jahre)</span>
+                    </span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar english"></div>
+                </div>
+            </div>
+            <div class="language-item">
+                <div class="language-header">
+                    <span class="language-name">
+                      <img src="FR.png" alt="Französisch" class="language-flag" /> Französisch
+                      <span class="language-level">(Schulniveau, 3 Jahre)</span>
+                    </span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar french"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="text-section section-3 projekte" id="Projekte">
+        <div class="main-text">Beispiel-Projekte aus Schule & Freizeit</div>
+        <div class="info-box-container">
+            <div class="info-box">
+                <div class="info-icon">🖥️</div>
+                <div class="info-text">PC-Aufbau & Installation: Komponenten ausgewählt, zusammengebaut und installiert. Integration ins Heimnetzwerk.</div>
+            </div>
+            <div class="info-box">
+                <div class="info-icon">🤖</div>
+                <div class="info-text">Robotik-Schulprojekt: Teamarbeit beim Bau eines Roboters: Verlöten von Elektronikbauteilen und Programmierung.</div>
+            </div>
+            <div class="info-box">
+                <div class="info-icon">🌐</div>
+                <div class="info-text">Kleine JavaScript-Skripte: Erstellung von Mini-Programmen für Spieleereignisse und Automatisierung.</div>
+            </div>
+            <div class="info-box">
+                <div class="info-icon">⚙️</div>
+                <div class="info-text">LEGO-Automatisierung: Programmierung von Bewegungsabläufen mit LEGO Mikrocontrollern.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="text-section section-5 kontakt" id="Warum_ich">
+        <div class="main-text">Warum ich?</div>
+        <div class="info-box-container">
+            <div class="info-box">
+                <div class="info-icon">🚀</div>
+                <div class="info-text">Ich möchte nicht nur eine Ausbildung absolvieren, sondern auch Verantwortung übernehmen und aktiv zu Projekten beitragen. Mein Ziel ist es, langfristig ein wertvoller Teil des Unternehmens zu sein.</div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <p>Diese Website ist mit Unterstützung von KI und meinem selbst erarbeiteten Know-how entstanden. </p>
+        <p>Mein Ziel: immer weiter lernen, um auch unabhängig von solchen Tools eigenständig entwickeln zu können.</p>
+    </div>
+</footer>
+</body>
+</html>
